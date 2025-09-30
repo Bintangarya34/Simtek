@@ -1,0 +1,93 @@
+import { Elysia, t } from 'elysia'
+import { userService } from './user'
+
+const memo = t.Object({
+    data: t.String(),
+    author: t.String()
+})
+
+type Memo = typeof memo.static
+
+class Note {
+    constructor(
+        public data: Memo[] = [
+            {
+                data: 'Moonhalo',
+                author: 'saltyaom'
+            }
+        ]
+    ) {}
+
+    add(note: Memo) {
+        this.data.push(note)
+
+        return this.data
+    }
+
+    remove(index: number) {
+        return this.data.splice(index, 1)
+    }
+
+    update(index: number, note: Partial<Memo>) {
+        return (this.data[index] = { ...this.data[index], ...note })
+    }
+}
+
+export const note = new Elysia({ prefix: '/note' })
+    .use(userService)
+    .decorate('note', new Note())
+    .model({
+        memo: t.Omit(memo, ['author'])
+    })
+    .onTransform(function log({ body, params, path, request: { method } }) {
+        console.log(`${method} ${path}`, {
+            body,
+            params
+        })
+    })
+    .get('/', ({ note }) => note.data)
+    .guard({
+    	auth: true
+    })
+    .put(
+        '/',
+        ({ note, body: { data }, username }) =>
+            note.add({ data, author: username }),
+        {
+            body: 'memo'
+        }
+    )
+    .get(
+        '/:index',
+        ({ note, params: { index }, status }) => {
+            return note.data[index] ?? status(404, 'Not Found :(')
+        },
+        {
+            params: t.Object({
+                index: t.Number()
+            })
+        }
+    )
+    .guard({
+        params: t.Object({
+            index: t.Number()
+        })
+    })
+    .delete('/:index', ({ note, params: { index }, status }) => {
+        if (index in note.data) return note.remove(index)
+
+        return status(422)
+    })
+    .patch(
+        '/:index',
+        ({ note, params: { index }, body: { data }, status, username }) => {
+            if (index in note.data)
+                return note.update(index, { data, author: username })
+
+            return status(422)
+        },
+        {
+            auth: true,
+            body: 'memo'
+        }
+    )

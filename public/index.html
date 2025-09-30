@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simtek - Notes App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .header-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: white;
+            padding: 8px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-section {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .auth-form {
+            flex: 1;
+        }
+
+        .auth-form h3 {
+            margin-bottom: 15px;
+            color: #5a67d8;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #5a67d8;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #5a67d8, #667eea);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(90, 103, 216, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e53e3e, #fc8181);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.4);
+        }
+
+        .user-info {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .user-info.hidden {
+            display: none;
+        }
+
+        .notes-section h3 {
+            color: #5a67d8;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .note-form {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+
+        .note-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .note-form textarea:focus {
+            outline: none;
+            border-color: #5a67d8;
+        }
+
+        .notes-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .note-item {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #5a67d8;
+        }
+
+        .note-content {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .note-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            width: auto;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .auth-section {
+                flex-direction: column;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header-brand {
+                gap: 15px;
+            }
+
+            .header-logo {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-brand">
+                <img src="/static/b201.png" alt="LAB V B.201 Logo" class="header-logo">
+                <h1>Simtek</h1>
+            </div>
+            <p>Sistem Inventaris Telematika dan Multimedia</p>
+        </div>
+
+        <!-- Authentication Section -->
+        <div class="card">
+            <div id="authSection">
+                <div class="auth-section">
+                    <!-- Sign Up Form -->
+                    <div class="auth-form">
+                        <h3>Sign Up</h3>
+                        <form id="signupForm">
+                            <div class="form-group">
+                                <label for="signupUsername">Username</label>
+                                <input type="text" id="signupUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signupPassword">Password (min 8 chars)</label>
+                                <input type="password" id="signupPassword" required minlength="8">
+                            </div>
+                            <button type="submit" class="btn">Sign Up</button>
+                        </form>
+                    </div>
+
+                    <!-- Sign In Form -->
+                    <div class="auth-form">
+                        <h3>Sign In</h3>
+                        <form id="signinForm">
+                            <div class="form-group">
+                                <label for="signinUsername">Username</label>
+                                <input type="text" id="signinUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signinPassword">Password</label>
+                                <input type="password" id="signinPassword" required>
+                            </div>
+                            <button type="submit" class="btn">Sign In</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Info (shown when logged in) -->
+            <div id="userInfo" class="user-info hidden">
+                <p>Welcome, <strong id="username"></strong>!</p>
+                <button id="signoutBtn" class="btn btn-danger" style="width: auto; margin-top: 10px;">Sign Out</button>
+            </div>
+
+            <div id="alertContainer"></div>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="card">
+            <div class="notes-section">
+                <h3>My Notes</h3>
+                
+                <!-- Add Note Form -->
+                <div id="noteForm" class="note-form hidden">
+                    <div class="form-group">
+                        <label for="noteContent">Write your note:</label>
+                        <textarea id="noteContent" placeholder="What's on your mind?"></textarea>
+                    </div>
+                    <button id="addNoteBtn" class="btn">Add Note</button>
+                </div>
+
+                <!-- Notes List -->
+                <div id="notesList" class="notes-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let currentUser = null;
+        let notes = [];
+
+        // DOM elements
+        const authSection = document.getElementById('authSection');
+        const userInfo = document.getElementById('userInfo');
+        const usernameDisplay = document.getElementById('username');
+        const noteForm = document.getElementById('noteForm');
+        const notesList = document.getElementById('notesList');
+        const alertContainer = document.getElementById('alertContainer');
+
+        // Utility functions
+        function showAlert(message, type = 'success') {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function showUserLoggedIn(username) {
+            currentUser = username;
+            authSection.style.display = 'none';
+            userInfo.classList.remove('hidden');
+            noteForm.classList.remove('hidden');
+            usernameDisplay.textContent = username;
+            loadNotes();
+        }
+
+        function showUserLoggedOut() {
+            currentUser = null;
+            authSection.style.display = 'block';
+            userInfo.classList.add('hidden');
+            noteForm.classList.add('hidden');
+            notes = [];
+            renderNotes();
+        }
+
+        // API calls
+        async function apiCall(endpoint, options = {}) {
+            try {
+                const response = await fetch(endpoint, {
+                    credentials: 'include',
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Something went wrong');
+                }
+                
+                return await response.json();
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        async function signUp(username, password) {
+            return await apiCall('/user/sign-up', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+        }
+
+        async function signIn(username, password) {
+            return await apiCall('/user/sign-in', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+        }
+
+        async function signOut() {
+            return await apiCall('/user/sign-out');
+        }
+
+        async function loadNotes() {
+            try {
+                notes = await apiCall('/note');
+                renderNotes();
+            } catch (error) {
+                showAlert('Failed to load notes: ' + error.message, 'error');
+            }
+        }
+
+        async function addNote(data) {
+            return await apiCall('/note', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ data })
+            });
+        }
+
+        async function deleteNote(index) {
+            return await apiCall(`/note/${index}`, {
+                method: 'DELETE'
+            });
+        }
+
+        // Render functions
+        function renderNotes() {
+            notesList.innerHTML = '';
+            
+            if (notes.length === 0) {
+                notesList.innerHTML = '<p style="text-align: center; color: #718096;">No notes yet. Create your first note!</p>';
+                return;
+            }
+
+            notes.forEach((note, index) => {
+                const noteElement = document.createElement('div');
+                noteElement.className = 'note-item';
+                noteElement.innerHTML = `
+                    <div class="note-content">${note.data}</div>
+                    <div class="note-meta">
+                        <span>by ${note.author}</span>
+                        <div class="note-actions">
+                            <button class="btn btn-danger btn-small" onclick="handleDeleteNote(${index})">Delete</button>
+                        </div>
+                    </div>
+                `;
+                notesList.appendChild(noteElement);
+            });
+        }
+
+        // Event handlers
+        async function handleDeleteNote(index) {
+            if (!confirm('Are you sure you want to delete this note?')) return;
+            
+            try {
+                await deleteNote(index);
+                showAlert('Note deleted successfully');
+                loadNotes();
+            } catch (error) {
+                showAlert('Failed to delete note: ' + error.message, 'error');
+            }
+        }
+
+        // Form event listeners
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('signupUsername').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            try {
+                const result = await signUp(username, password);
+                showAlert(result.message);
+                document.getElementById('signupForm').reset();
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        });
+
+        document.getElementById('signinForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('signinUsername').value;
+            const password = document.getElementById('signinPassword').value;
+            
+            try {
+                const result = await signIn(username, password);
+                showAlert(result.message);
+                showUserLoggedIn(username);
+                document.getElementById('signinForm').reset();
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        });
+
+        document.getElementById('signoutBtn').addEventListener('click', async () => {
+            try {
+                const result = await signOut();
+                showAlert(result.message);
+                showUserLoggedOut();
+            } catch (error) {
+                showAlert('Failed to sign out: ' + error.message, 'error');
+            }
+        });
+
+        document.getElementById('addNoteBtn').addEventListener('click', async () => {
+            const content = document.getElementById('noteContent').value.trim();
+            
+            if (!content) {
+                showAlert('Please enter some content for your note', 'error');
+                return;
+            }
+            
+            try {
+                const result = await addNote(content);
+                showAlert('Note added successfully');
+                document.getElementById('noteContent').value = '';
+                loadNotes();
+            } catch (error) {
+                showAlert('Failed to add note: ' + error.message, 'error');
+            }
+        });
+
+        // Initialize
+        async function init() {
+            try {
+                // Try to get user profile to check if already logged in
+                const profile = await apiCall('/user/profile');
+                showUserLoggedIn(profile.username);
+            } catch (error) {
+                // User not logged in, show auth forms
+                showUserLoggedOut();
+            }
+            
+            // Load notes for everyone to see
+            try {
+                notes = await apiCall('/note');
+                renderNotes();
+            } catch (error) {
+                console.log('Failed to load notes initially');
+            }
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
