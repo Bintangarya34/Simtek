@@ -1,9 +1,20 @@
 {
-  "name": "Simtek",
-  "version": "1.0.50",
+  "name": "simtek",
+  "version": "1.0.0",
+  "description": "Sistem Inventaris Telematika dan Multimedia - Digital inventory management system for laboratory assets",
+  "main": "src/index.ts",
+  "keywords": ["inventory", "management", "lab", "telematika", "multimedia", "typescript", "bun", "elysia"],
+  "author": "Bintang Arya",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bintangarya34/Simtek.git"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build --compile --minify-whitespace --minify-syntax --target bun --outfile server ./src/index.ts",
+    "start": "./server.exe"
   },
   "dependencies": {
     "@elysiajs/openapi": "^1.4.11",
