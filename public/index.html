@@ -541,18 +541,6 @@
         }
 
         /* Fix z-index for main content */
-        .container {
-            position: relative;
-            z-index: 10;
-        }
-
-        .container {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
 
         /* Modern Login Card */
         .auth-card {
@@ -566,7 +554,11 @@
             box-shadow: 
                 0 32px 64px rgba(0, 0, 0, 0.4),
                 0 0 0 1px rgba(255, 255, 255, 0.05);
-            position: relative;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
             overflow: hidden;
         }
 
@@ -719,6 +711,8 @@
             min-height: 100vh;
             background: #000;
             color: #fff;
+            position: relative;
+            z-index: 10001;
         }
 
         .dashboard-header {
@@ -728,7 +722,7 @@
             padding: 16px 0;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 10002;
         }
 
         .dashboard-nav {
@@ -786,7 +780,7 @@
         .dashboard-content {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 48px 24px;
+            padding: 16px 24px 24px 24px;
         }
 
         .welcome-card {
@@ -854,7 +848,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             gap: 24px;
         }
 
@@ -1227,7 +1221,7 @@
 
         .header h1::before {
             content: 'SIMTEK';
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             right: 0;
@@ -1438,9 +1432,7 @@
                 flex-direction: column;
             }
             
-            .container {
-                padding: 10px;
-            }
+
             
             .header h1 {
                 font-size: 2.5rem;
@@ -1592,10 +1584,8 @@
             </div>
         </div>
 
-        <!-- Modern Login Container -->
-        <div class="container">
-            <!-- Modern Auth Card -->
-            <div class="auth-card" id="authSection">
+        <!-- Modern Auth Card -->
+        <div class="auth-card" id="authSection">
                 <div class="auth-header">
                     <div class="auth-logo">
                         <img src="/static/b201.png" alt="SIMTEK">
@@ -1635,8 +1625,6 @@
                 <div id="alertContainer"></div>
             </div>
         </div>
-
-    </div>
 
     <!-- Modern Dashboard After Login -->
     <div id="dashboard" class="dashboard hidden">
@@ -1831,23 +1819,43 @@
         function showDashboard(username) {
             currentUser = username;
             
-            // Ensure main content is visible and cross is hidden
-            document.getElementById('mainContent').style.opacity = '1';
-            document.getElementById('mainContent').style.transition = 'opacity 0.5s ease-out';
-            document.getElementById('evaCross').style.display = 'none';
+            // Only override intro animation if user is actively logging in
+            // Otherwise let the natural intro sequence complete
+            const evaCross = document.getElementById('evaCross');
+            if (evaCross && evaCross.style.display !== 'none') {
+                // Intro is still running, override it
+                document.getElementById('mainContent').style.opacity = '1';
+                document.getElementById('mainContent').style.transition = 'opacity 0.5s ease-out';
+                evaCross.style.display = 'none';
+            }
+            
+            // Container removed, no need to manage classes
+            
+            // Hide all background elements that might interfere
+            const floppyDisks = document.querySelectorAll('.floppy-disk');
+            floppyDisks.forEach(disk => {
+                disk.style.display = 'none';
+            });
             
             authSection.style.display = 'none';
             dashboard.classList.remove('hidden');
             document.getElementById('dashboardUsername').textContent = username;
+            
+            // Initialize empty stats first, then load data
+            updateInventoryStats();
             loadInventory(); // Load inventory when dashboard is shown
         }
 
         function logout() {
             currentUser = null;
             
-            // Ensure main content is visible
-            document.getElementById('mainContent').style.opacity = '1';
-            document.getElementById('evaCross').style.display = 'none';
+            // Container removed, no need to manage classes
+            
+            // Show background elements again
+            const floppyDisks = document.querySelectorAll('.floppy-disk');
+            floppyDisks.forEach(disk => {
+                disk.style.display = 'block';
+            });
             
             authSection.style.display = 'block';
             dashboard.classList.add('hidden');
@@ -1932,16 +1940,25 @@
 
         async function loadInventory() {
             try {
+                console.log('Loading inventory data...');
                 inventoryData = await apiCall('/inventory/');
+                console.log('Inventory data loaded:', inventoryData);
                 renderInventoryTable();
                 updateInventoryStats();
+                console.log('Inventory rendered successfully');
             } catch (error) {
+                console.error('Failed to load inventory:', error);
                 showAlert('Failed to load inventory: ' + error.message, 'error');
             }
         }
 
         function renderInventoryTable() {
+            console.log('Rendering inventory table with', inventoryData.length, 'items');
             const tbody = document.getElementById('inventoryTableBody');
+            if (!tbody) {
+                console.error('Table body element not found!');
+                return;
+            }
             tbody.innerHTML = '';
 
             inventoryData.forEach((item, index) => {
@@ -2114,6 +2131,7 @@
                 document.getElementById('evaCross').style.display = 'none';
                 document.getElementById('mainContent').style.transition = 'opacity 1.2s ease-out';
                 document.getElementById('mainContent').style.opacity = '1';
+                // Container removed, no need to manage classes
             }, 3500);
         }
 
