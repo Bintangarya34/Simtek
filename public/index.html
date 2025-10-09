@@ -849,6 +849,321 @@
             display: none !important;
         }
 
+        /* Inventory Styles */
+        .inventory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            gap: 24px;
+        }
+
+        .header-left h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .header-left p {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .search-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #fff;
+            font-size: 14px;
+            width: 280px;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .inventory-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .stat-info p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .inventory-table-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .inventory-table th {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #fff;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .inventory-table td {
+            padding: 16px 12px;
+            color: #ccc;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .inventory-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-bagus {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .status-pemakaian {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .status-rusak {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .add-item-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, 
+        .form-group select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .cancel-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 20px;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4);
+        }
+
         /* Alert Styles */
         .alert {
             padding: 16px;
@@ -868,9 +1183,6 @@
             background: rgba(239, 68, 68, 0.1);
             border: 1px solid rgba(239, 68, 68, 0.2);
             color: #ef4444;
-        }
-            align-items: center;
-            gap: 15px;
         }
 
         .header-brand {
@@ -1119,21 +1431,7 @@
             margin-bottom: 15px;
         }
 
-        .alert-success {
-            background: #c6f6d5;
-            color: #22543d;
-            border: 1px solid #9ae6b4;
-        }
 
-        .alert-error {
-            background: #fed7d7;
-            color: #742a2a;
-            border: 1px solid #fc8181;
-        }
-
-        .hidden {
-            display: none;
-        }
 
         @media (max-width: 640px) {
             .auth-section {
@@ -1166,6 +1464,53 @@
             /* Hide some floppy disks on mobile for performance */
             .floppy-2, .floppy-4 {
                 display: none;
+            }
+
+            /* Inventory Mobile Styles */
+            .inventory-header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .inventory-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .stat-card {
+                padding: 16px;
+                font-size: 14px;
+            }
+
+            .inventory-table-container {
+                overflow-x: auto;
+            }
+
+            .inventory-table th,
+            .inventory-table td {
+                padding: 8px 6px;
+                font-size: 12px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
             }
 
             .floppy-1 .floppy-base, .floppy-3 .floppy-base {
@@ -1311,28 +1656,137 @@
         </div>
         
         <div class="dashboard-content">
-            <div class="welcome-card">
-                <h1>Welcome to SIMTEK Laboratory</h1>
-                <p>Your digital workspace for innovation and research</p>
+            <!-- Inventory Header -->
+            <div class="inventory-header">
+                <div class="header-left">
+                    <h1>📦 Inventarisasi Lab B201</h1>
+                    <p>Sistem manajemen inventaris peralatan laboratorium</p>
+                </div>
+                <div class="header-actions">
+                    <input type="text" id="searchInput" placeholder="🔍 Cari barang..." class="search-input">
+                    <button id="addItemBtn" class="add-btn">+ Tambah Barang</button>
+                </div>
             </div>
-            
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🔬</div>
-                    <h3>Research Tools</h3>
-                    <p>Access advanced laboratory instruments and data analysis</p>
+
+            <!-- Inventory Stats -->
+            <div class="inventory-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3 id="totalItems">0</h3>
+                        <p>Total Barang</p>
+                    </div>
                 </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Data Analytics</h3>
-                    <p>Visualize and analyze your experimental results</p>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3 id="goodItems">0</h3>
+                        <p>Kondisi Bagus</p>
+                    </div>
                 </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🤝</div>
-                    <h3>Collaboration</h3>
-                    <p>Work together with your research team</p>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <h3 id="usedItems">0</h3>
+                        <p>Pemakaian</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔧</div>
+                    <div class="stat-info">
+                        <h3 id="electronicsItems">0</h3>
+                        <p>Elektronik</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="inventory-table-container">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>No</th>
+                            <th>Nama Barang</th>
+                            <th>Jenis</th>
+                            <th>Jumlah</th>
+                            <th>Kondisi</th>
+                            <th>Lokasi</th>
+                            <th>Kepemilikan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <!-- Data akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Add Item Modal -->
+            <div id="addItemModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>📝 Tambah Barang Baru</h2>
+                        <button id="closeModal" class="close-btn">&times;</button>
+                    </div>
+                    <form id="addItemForm" class="add-item-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Item No:</label>
+                                <input type="number" id="itemNo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jenis:</label>
+                                <select id="jenis" required>
+                                    <option value="Elektronik">Elektronik</option>
+                                    <option value="Furniture">Furniture</option>
+                                    <option value="Alat Tulis">Alat Tulis</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nama Barang:</label>
+                            <input type="text" id="namaBarang" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Jumlah:</label>
+                                <input type="number" id="jumlah" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Kondisi:</label>
+                                <select id="kondisi" required>
+                                    <option value="Bagus">Bagus</option>
+                                    <option value="Pemakaian">Pemakaian</option>
+                                    <option value="Rusak">Rusak</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Lokasi:</label>
+                                <input type="text" id="lokasi" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Kepemilikan:</label>
+                                <input type="text" id="kepemilikan" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>URL Foto (opsional):</label>
+                            <input type="url" id="foto">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" id="cancelAdd" class="cancel-btn">Batal</button>
+                            <button type="submit" class="submit-btn">💾 Simpan Barang</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -1376,13 +1830,25 @@
 
         function showDashboard(username) {
             currentUser = username;
+            
+            // Ensure main content is visible and cross is hidden
+            document.getElementById('mainContent').style.opacity = '1';
+            document.getElementById('mainContent').style.transition = 'opacity 0.5s ease-out';
+            document.getElementById('evaCross').style.display = 'none';
+            
             authSection.style.display = 'none';
             dashboard.classList.remove('hidden');
             document.getElementById('dashboardUsername').textContent = username;
+            loadInventory(); // Load inventory when dashboard is shown
         }
 
-        function showLogin() {
+        function logout() {
             currentUser = null;
+            
+            // Ensure main content is visible
+            document.getElementById('mainContent').style.opacity = '1';
+            document.getElementById('evaCross').style.display = 'none';
+            
             authSection.style.display = 'block';
             dashboard.classList.add('hidden');
             // Clear forms
@@ -1461,8 +1927,171 @@
             }
         }
 
+        // Inventory Management Functions
+        let inventoryData = [];
+
+        async function loadInventory() {
+            try {
+                inventoryData = await apiCall('/inventory/');
+                renderInventoryTable();
+                updateInventoryStats();
+            } catch (error) {
+                showAlert('Failed to load inventory: ' + error.message, 'error');
+            }
+        }
+
+        function renderInventoryTable() {
+            const tbody = document.getElementById('inventoryTableBody');
+            tbody.innerHTML = '';
+
+            inventoryData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.itemNo}</td>
+                    <td>${item.namaBarang}</td>
+                    <td>${item.jenis}</td>
+                    <td>${item.jumlah}</td>
+                    <td><span class="status-badge status-${item.kondisi.toLowerCase()}">${item.kondisi}</span></td>
+                    <td>${item.lokasi}</td>
+                    <td>${item.kepemilikan}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editItem('${item.id}')">✏️ Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteItem('${item.id}')">🗑️ Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateInventoryStats() {
+            const total = inventoryData.length;
+            const good = inventoryData.filter(item => item.kondisi === 'Bagus').length;
+            const used = inventoryData.filter(item => item.kondisi === 'Pemakaian').length;
+            const electronics = inventoryData.filter(item => item.jenis === 'Elektronik').length;
+
+            document.getElementById('totalItems').textContent = total;
+            document.getElementById('goodItems').textContent = good;
+            document.getElementById('usedItems').textContent = used;
+            document.getElementById('electronicsItems').textContent = electronics;
+        }
+
+        function filterInventory(query) {
+            const filtered = inventoryData.filter(item => 
+                item.namaBarang.toLowerCase().includes(query.toLowerCase()) ||
+                item.jenis.toLowerCase().includes(query.toLowerCase()) ||
+                item.id.toLowerCase().includes(query.toLowerCase()) ||
+                item.lokasi.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            const tbody = document.getElementById('inventoryTableBody');
+            tbody.innerHTML = '';
+
+            filtered.forEach((item) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.id}</td>
+                    <td>${item.itemNo}</td>
+                    <td>${item.namaBarang}</td>
+                    <td>${item.jenis}</td>
+                    <td>${item.jumlah}</td>
+                    <td><span class="status-badge status-${item.kondisi.toLowerCase()}">${item.kondisi}</span></td>
+                    <td>${item.lokasi}</td>
+                    <td>${item.kepemilikan}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editItem('${item.id}')">✏️ Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteItem('${item.id}')">🗑️ Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function addNewItem(event) {
+            event.preventDefault();
+            
+            const itemData = {
+                itemNo: parseInt(document.getElementById('itemNo').value),
+                namaBarang: document.getElementById('namaBarang').value,
+                jenis: document.getElementById('jenis').value,
+                jumlah: parseInt(document.getElementById('jumlah').value),
+                kondisi: document.getElementById('kondisi').value,
+                lokasi: document.getElementById('lokasi').value,
+                kepemilikan: document.getElementById('kepemilikan').value,
+                foto: document.getElementById('foto').value || ''
+            };
+
+            try {
+                await apiCall('/inventory/', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(itemData)
+                });
+                
+                showAlert('✅ Barang berhasil ditambahkan!', 'success');
+                closeAddItemModal();
+                loadInventory();
+            } catch (error) {
+                showAlert('❌ Gagal menambah barang: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteItem(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus barang ini?')) {
+                return;
+            }
+
+            try {
+                await apiCall(`/inventory/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                showAlert('✅ Barang berhasil dihapus!', 'success');
+                loadInventory();
+            } catch (error) {
+                showAlert('❌ Gagal menghapus barang: ' + error.message, 'error');
+            }
+        }
+
+        function editItem(id) {
+            // For now, just show an alert. You can implement edit functionality later
+            showAlert('🚧 Fitur edit sedang dalam pengembangan', 'error');
+        }
+
+        function showAddItemModal() {
+            document.getElementById('addItemModal').classList.remove('hidden');
+            // Auto-generate next item number
+            const maxItemNo = inventoryData.length > 0 ? Math.max(...inventoryData.map(item => item.itemNo)) : 0;
+            document.getElementById('itemNo').value = maxItemNo + 1;
+        }
+
+        function closeAddItemModal() {
+            document.getElementById('addItemModal').classList.add('hidden');
+            document.getElementById('addItemForm').reset();
+        }
+
         // Event listeners
         document.getElementById('logoutBtn').addEventListener('click', logout);
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            if (e.target.value.trim() === '') {
+                renderInventoryTable();
+            } else {
+                filterInventory(e.target.value);
+            }
+        });
+        document.getElementById('addItemBtn').addEventListener('click', showAddItemModal);
+        document.getElementById('closeModal').addEventListener('click', closeAddItemModal);
+        document.getElementById('cancelAdd').addEventListener('click', closeAddItemModal);
+        document.getElementById('addItemForm').addEventListener('submit', addNewItem);
+
+        // Close modal when clicking outside
+        document.getElementById('addItemModal').addEventListener('click', (e) => {
+            if (e.target.id === 'addItemModal') {
+                closeAddItemModal();
+            }
+        });
+
+        // Dashboard enhanced with inventory loading
 
         // Check if user is already logged in
         async function init() {

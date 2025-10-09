@@ -1,43 +1,131 @@
 import { Elysia, t } from 'elysia'
 import { userService } from './user'
 
-const memo = t.Object({
-    data: t.String(),
-    author: t.String()
+const inventoryItem = t.Object({
+    id: t.String(),
+    itemNo: t.Number(),
+    namaBarang: t.String(),
+    jenis: t.String(),
+    jumlah: t.Number(),
+    kondisi: t.String(),
+    lokasi: t.String(),
+    kepemilikan: t.String(),
+    foto: t.Optional(t.String()),
+    author: t.String(),
+    createdAt: t.Date()
 })
 
-type Memo = typeof memo.static
+type InventoryItem = typeof inventoryItem.static
 
-class Note {
+class Inventory {
     constructor(
-        public data: Memo[] = [
+        public data: InventoryItem[] = [
             {
-                data: 'Moonhalo',
-                author: 'saltyaom'
+                id: 'B2-PC1',
+                itemNo: 1,
+                namaBarang: 'PC ASUS TUF 4090',
+                jenis: 'Elektronik',
+                jumlah: 3,
+                kondisi: 'Bagus',
+                lokasi: 'Ruang Utama',
+                kepemilikan: 'Lab',
+                foto: '',
+                author: 'admin',
+                createdAt: new Date()
+            },
+            {
+                id: 'B2-M1',
+                itemNo: 2,
+                namaBarang: 'Monitor LG UltraWide',
+                jenis: 'Elektronik',
+                jumlah: 3,
+                kondisi: 'Bagus',
+                lokasi: 'Ruang Utama',
+                kepemilikan: 'Lab',
+                foto: '',
+                author: 'admin',
+                createdAt: new Date()
+            },
+            {
+                id: 'B2-M2',
+                itemNo: 3,
+                namaBarang: 'Keyboard Asus TUF + Mouse',
+                jenis: 'Elektronik',
+                jumlah: 3,
+                kondisi: 'Bagus',
+                lokasi: 'Ruang Utama',
+                kepemilikan: 'Lab',
+                foto: '',
+                author: 'admin',
+                createdAt: new Date()
+            },
+            {
+                id: 'B2-M3',
+                itemNo: 4,
+                namaBarang: 'Monitor Kecil Compaq',
+                jenis: 'Elektronik',
+                jumlah: 3,
+                kondisi: 'Pemakaian',
+                lokasi: 'Ruang Utama',
+                kepemilikan: 'Lab',
+                foto: '',
+                author: 'admin',
+                createdAt: new Date()
+            },
+            {
+                id: 'B2-VR1',
+                itemNo: 5,
+                namaBarang: 'Monitor Lenovo 21 inch',
+                jenis: 'Elektronik',
+                jumlah: 3,
+                kondisi: 'Bagus',
+                lokasi: 'Ruang Utama',
+                kepemilikan: 'Lab',
+                foto: '',
+                author: 'admin',
+                createdAt: new Date()
             }
         ]
     ) {}
 
-    add(note: Memo) {
-        this.data.push(note)
-
-        return this.data
+    add(item: Omit<InventoryItem, 'id' | 'createdAt'>) {
+        const id = `B2-${Date.now()}-${Math.random().toString(36).substr(2, 3)}`; // Generate unique ID
+        const newItem = {
+            ...item,
+            id,
+            createdAt: new Date()
+        }
+        this.data.push(newItem)
+        return newItem
     }
 
-    remove(index: number) {
-        return this.data.splice(index, 1)
+    remove(id: string) {
+        const index = this.data.findIndex(item => item.id === id)
+        if (index === -1) return null
+        return this.data.splice(index, 1)[0]
     }
 
-    update(index: number, note: Partial<Memo>) {
-        return (this.data[index] = { ...this.data[index], ...note })
+    update(id: string, updates: Partial<InventoryItem>) {
+        const index = this.data.findIndex(item => item.id === id)
+        if (index === -1) return null
+        this.data[index] = { ...this.data[index], ...updates }
+        return this.data[index]
+    }
+
+    search(query: string) {
+        return this.data.filter(item => 
+            item.namaBarang.toLowerCase().includes(query.toLowerCase()) ||
+            item.jenis.toLowerCase().includes(query.toLowerCase()) ||
+            item.id.toLowerCase().includes(query.toLowerCase())
+        )
     }
 }
 
-export const note = new Elysia({ prefix: '/note' })
+export const note = new Elysia({ prefix: '/inventory' })
     .use(userService)
-    .decorate('note', new Note())
+    .decorate('inventory', new Inventory())
     .model({
-        memo: t.Omit(memo, ['author'])
+        inventoryItem: t.Omit(inventoryItem, ['author', 'createdAt'])
     })
     .onTransform(function log({ body, params, path, request: { method } }) {
         console.log(`${method} ${path}`, {
@@ -45,49 +133,53 @@ export const note = new Elysia({ prefix: '/note' })
             params
         })
     })
-    .get('/', ({ note }) => note.data)
+    .get('/', ({ inventory }) => inventory.data)
+    .get('/search/:query', ({ inventory, params: { query } }) => inventory.search(query))
     .guard({
     	auth: true
     })
     .put(
         '/',
-        ({ note, body: { data }, username }) =>
-            note.add({ data, author: username }),
+        ({ inventory, body: { itemNo, namaBarang, jenis, jumlah, kondisi, lokasi, kepemilikan, foto }, username }) =>
+            inventory.add({ itemNo, namaBarang, jenis, jumlah, kondisi, lokasi, kepemilikan, foto, author: username }),
         {
-            body: 'memo'
+            body: 'inventoryItem'
         }
     )
     .get(
-        '/:index',
-        ({ note, params: { index }, status }) => {
-            return note.data[index] ?? status(404, 'Not Found :(')
+        '/:id',
+        ({ inventory, params: { id }, status }) => {
+            const item = inventory.data.find(item => item.id === id);
+            return item ?? status(404, 'Item Not Found')
         },
         {
             params: t.Object({
-                index: t.Number()
+                id: t.String()
             })
         }
     )
     .guard({
         params: t.Object({
-            index: t.Number()
+            id: t.String()
         })
     })
-    .delete('/:index', ({ note, params: { index }, status }) => {
-        if (index in note.data) return note.remove(index)
+    .delete('/:id', ({ inventory, params: { id }, status }) => {
+        const itemExists = inventory.data.some(item => item.id === id);
+        if (itemExists) return inventory.remove(id);
 
         return status(422)
     })
     .patch(
-        '/:index',
-        ({ note, params: { index }, body: { data }, status, username }) => {
-            if (index in note.data)
-                return note.update(index, { data, author: username })
+        '/:id',
+        ({ inventory, params: { id }, body: { itemNo, namaBarang, jenis, jumlah, kondisi, lokasi, kepemilikan, foto }, status, username }) => {
+            const itemExists = inventory.data.some(item => item.id === id);
+            if (itemExists)
+                return inventory.update(id, { itemNo, namaBarang, jenis, jumlah, kondisi, lokasi, kepemilikan, foto, author: username })
 
             return status(422)
         },
         {
             auth: true,
-            body: 'memo'
+            body: 'inventoryItem'
         }
     )
